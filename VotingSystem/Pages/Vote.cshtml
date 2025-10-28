@@ -1,0 +1,138 @@
+﻿@page
+@model dynamic
+@{
+    ViewData["Title"] = "Voting Machine";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="~/css/vote.css" rel="stylesheet">
+
+<div class="voting-container">
+    <!-- Header -->
+    <div class="voting-header">
+        <div class="header-content">
+            <h1><i class="fas fa-vote-yea"></i> Cast Your Vote</h1>
+            <p>Select your preferred candidate and submit your vote</p>
+        </div>
+        <a href="/index" class="back-btn">
+            <i class="fas fa-home"></i> Back to Home
+        </a>
+    </div>
+
+    <!-- Candidates Grid -->
+    <div class="candidates-section">
+        <div class="section-title">Choose Your Candidate</div>
+        <div id="candidateContainer"></div>
+    </div>
+
+    <!-- Thank You Message -->
+    <div id="thankYouMessage">
+        <i class="fas fa-check-circle"></i> Thank you for casting your vote!
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.7/signalr.min.js"></script>
+<script>
+    const voterId = sessionStorage.getItem("voterId");
+    const dob = sessionStorage.getItem("dob");
+
+    if (!voterId || !dob) {
+        alert("Missing voter details. Please login again.");
+        window.location.href = "/Index";
+    }
+
+    const candidateContainer = document.getElementById("candidateContainer");
+    const thankYouMessage = document.getElementById("thankYouMessage");
+
+    // SignalR connection
+    const connection = new signalR.HubConnectionBuilder()
+        .withUrl("/votingHub")
+        .build();
+
+    connection.on("ReceiveVoteUpdate", () => {
+        loadCandidates();
+    });
+
+    connection.start().catch(err => console.error(err.toString()));
+
+    // Load Candidates
+    async function loadCandidates() {
+        try {
+            const res = await fetch("/api/vote/candidates");
+            let candidates;
+            try {
+                candidates = await res.json();
+            } catch {
+                console.error("Invalid JSON from /api/vote/candidates");
+                return;
+            }
+
+            candidateContainer.innerHTML = "";
+
+            candidates.forEach((c, index) => {
+                const wrapper = document.createElement("div");
+                wrapper.className = "candidate-wrapper";
+                wrapper.style.animationDelay = `${index * 0.1}s`;
+
+                wrapper.innerHTML = `
+                    <div class="card candidate-card">
+                        <img src="${c.photoUrl}" class="candidate-image" alt="${c.name}" />
+                        <div class="candidate-info">
+                            <h5 class="candidate-name">${c.name}</h5>
+                            <button class="vote-btn" data-id="${c.candidateId}">
+                                <i class="fas fa-check"></i> Vote Now
+                            </button>
+                        </div>
+                    </div>
+                `;
+                candidateContainer.appendChild(wrapper);
+            });
+
+            document.querySelectorAll(".vote-btn").forEach(btn => {
+                btn.addEventListener("click", async () => {
+                    const candidateId = btn.getAttribute("data-id");
+                    await castVote(candidateId);
+                });
+            });
+
+        } catch (err) {
+            console.error("Failed to load candidates:", err);
+        }
+    }
+
+    // Cast Vote
+    async function castVote(candidateId) {
+        try {
+            const formData = new FormData();
+            formData.append("voterId", voterId);
+            formData.append("dob", dob);
+            formData.append("candidateId", candidateId);
+
+            const res = await fetch("/api/vote/cast", {
+                method: "POST",
+                body: formData
+            });
+
+            let result;
+            try {
+                result = await res.json();
+            } catch {
+                result = { message: res.statusText || "No response from server" };
+            }
+
+            if (res.ok) {
+                thankYouMessage.style.display = "block";
+            } else {
+                alert(result.message || "Failed to cast vote.");
+            }
+        } catch (err) {
+            console.error("Vote error:", err);
+            alert("Failed to cast vote. Try again.");
+        }
+    }
+
+    // Initial Load
+    loadCandidates();
+</script>

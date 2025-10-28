@@ -1,0 +1,776 @@
+﻿/* News Broadcast Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.news-broadcast-body {
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #2d1b2e 100%);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* Header */
+.news-header {
+    background: linear-gradient(90deg, #1a1f3a 0%, #2d1b2e 100%);
+    border-bottom: 4px solid #ff0000;
+    padding: 20px 40px;
+    box-shadow: 0 8px 32px rgba(255, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.channel-branding {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.channel-logo {
+    font-size: 3rem;
+    animation: pulse 2s infinite;
+}
+
+.channel-info h1 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #ffd700;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    margin: 0;
+    letter-spacing: 3px;
+}
+
+.channel-info p {
+    font-size: 0.9rem;
+    color: #ff0000;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin: 5px 0 0 0;
+}
+
+.live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.live-badge {
+    background: #ff0000;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: 900;
+    font-size: 1.1rem;
+    animation: blink 1s infinite;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+}
+
+.timestamp {
+    color: #ffd700;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.breaking-news-banner {
+    background: linear-gradient(90deg, #ff0000 0%, #cc0000 100%);
+    padding: 12px 20px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    animation: slideIn 0.6s ease-out;
+}
+
+.breaking-label {
+    font-weight: 900;
+    font-size: 1.1rem;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.breaking-text {
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+    animation: scroll 10s linear infinite;
+}
+
+/* Main Content */
+.news-main {
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Status Section */
+.status-section {
+    margin-bottom: 40px;
+}
+
+.status-card {
+    background: linear-gradient(135deg, rgba(255, 0, 0, 0.1) 0%, rgba(255, 215, 0, 0.1) 100%);
+    border: 3px solid #ff0000;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(255, 0, 0, 0.2);
+}
+
+.status-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.status-title {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #ffd700;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    margin: 0;
+}
+
+.status-indicator {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+}
+
+    .status-indicator.waiting {
+        background: #ffd700;
+        box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+    }
+
+    .status-indicator.live {
+        background: #ff0000;
+        box-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+        animation: blink 0.8s infinite;
+    }
+
+    .status-indicator.ended {
+        background: #666;
+        box-shadow: 0 0 10px rgba(100, 100, 100, 0.5);
+    }
+
+.timer-display {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #ffd700;
+    text-align: center;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+    font-family: "Courier New", monospace;
+    letter-spacing: 5px;
+}
+
+/* Votes Section */
+.votes-section {
+    margin-bottom: 40px;
+}
+
+.total-votes-card {
+    background: linear-gradient(135deg, rgba(77, 150, 255, 0.1) 0%, rgba(107, 199, 127, 0.1) 100%);
+    border: 3px solid #4d96ff;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(77, 150, 255, 0.2);
+}
+
+.votes-label {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #4d96ff;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.votes-counter {
+    font-size: 4rem;
+    font-weight: 900;
+    color: #6bcf7f;
+    text-shadow: 0 0 20px rgba(107, 199, 127, 0.6);
+    font-family: "Courier New", monospace;
+}
+
+/* Candidates Section */
+.candidates-section {
+    margin-bottom: 40px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #ffd700;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    animation: slideDown 0.6s ease-out;
+}
+
+.candidates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+.candidate-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+    border: 2px solid #ffd700;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(255, 215, 0, 0.2);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: slideUp 0.6s ease-out;
+    position: relative;
+}
+
+    .candidate-card:hover {
+        transform: translateY(-15px) scale(1.05);
+        box-shadow: 0 20px 60px rgba(255, 215, 0, 0.4);
+        border-color: #ff0000;
+    }
+
+.candidate-rank {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #ff0000;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 50px;
+    font-weight: 900;
+    font-size: 1.2rem;
+    z-index: 10;
+    box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+}
+
+.candidate-photo {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.candidate-name {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #ffd700;
+    padding: 20px 20px 10px;
+    text-align: center;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    margin: 0;
+}
+
+.vote-bar {
+    background: rgba(255, 255, 255, 0.1);
+    height: 12px;
+    margin: 15px 20px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #ffd700;
+}
+
+.vote-fill {
+    background: linear-gradient(90deg, #ff0000, #ffd700);
+    height: 100%;
+    transition: width 0.8s ease-out;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.6);
+}
+
+.vote-stats {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 20px 20px;
+    font-weight: 700;
+}
+
+.vote-count {
+    color: #6bcf7f;
+    font-size: 1.1rem;
+}
+
+.vote-percentage {
+    color: #ff0000;
+    font-size: 1.3rem;
+    font-weight: 900;
+}
+
+/* Actions Section */
+.actions-section {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin: 40px 0;
+    flex-wrap: wrap;
+}
+
+.btn-action {
+    padding: 18px 40px;
+    font-size: 1.1rem;
+    font-weight: 900;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.btn-vote {
+    background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+    color: white;
+}
+
+    .btn-vote:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 35px rgba(255, 0, 0, 0.5);
+    }
+
+.btn-download {
+    background: linear-gradient(135deg, #4d96ff 0%, #2d5fa3 100%);
+    color: white;
+}
+
+    .btn-download:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 35px rgba(77, 150, 255, 0.5);
+    }
+
+/* Ticker */
+.ticker-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(90deg, #1a1f3a 0%, #2d1b2e 100%);
+    border-top: 3px solid #ff0000;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 -8px 32px rgba(255, 0, 0, 0.2);
+    z-index: 999;
+}
+
+.ticker-label {
+    background: #ff0000;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: 900;
+    white-space: nowrap;
+    font-size: 0.9rem;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+}
+
+.ticker-content {
+    flex: 1;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 5px;
+    padding: 8px 15px;
+    border: 1px solid #ffd700;
+}
+
+.ticker-text {
+    color: #ffd700;
+    font-weight: 700;
+    white-space: nowrap;
+    animation: scroll 15s linear infinite;
+    font-size: 0.95rem;
+}
+
+/* Modal */
+.news-modal {
+    background: linear-gradient(135deg, #1a1f3a 0%, #2d1b2e 100%);
+    border: 2px solid #ffd700;
+    border-radius: 15px;
+}
+
+.news-modal-header {
+    background: linear-gradient(90deg, #ff0000 0%, #cc0000 100%);
+    border-bottom: 2px solid #ffd700;
+}
+
+    .news-modal-header .modal-title {
+        font-weight: 900;
+        font-size: 1.5rem;
+        color: white;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+.news-input {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #ffd700;
+    color: white;
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-weight: 600;
+}
+
+    .news-input:focus {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: #ff0000;
+        box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+        color: white;
+    }
+
+    .news-input::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+    }
+
+.btn-submit {
+    width: 100%;
+    background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: 900;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 20px;
+    box-shadow: 0 8px 20px rgba(255, 0, 0, 0.3);
+}
+
+    .btn-submit:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(255, 0, 0, 0.5);
+    }
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scroll {
+    0% {
+        transform: translateX(100%);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .channel-info h1 {
+        font-size: 2rem;
+    }
+
+    .timer-display {
+        font-size: 2.5rem;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    .candidates-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-top {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .channel-branding {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .channel-logo {
+        font-size: 2.5rem;
+    }
+
+    .channel-info h1 {
+        font-size: 1.5rem;
+    }
+
+    .live-indicator {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .timer-display {
+        font-size: 2rem;
+    }
+
+    .section-title {
+        font-size: 1.4rem;
+    }
+
+    .candidates-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .actions-section {
+        flex-direction: column;
+    }
+
+    .btn-action {
+        width: 100%;
+    }
+
+    .ticker-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .ticker-label {
+        width: 100%;
+        text-align: center;
+    }
+
+    .ticker-content {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .news-header {
+        padding: 15px 20px;
+    }
+
+    .channel-info h1 {
+        font-size: 1.2rem;
+        letter-spacing: 1px;
+    }
+
+    .channel-info p {
+        font-size: 0.8rem;
+    }
+
+    .timer-display {
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+    }
+
+    .section-title {
+        font-size: 1.1rem;
+    }
+
+    .candidate-name {
+        font-size: 1.2rem;
+    }
+
+    .btn-action {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+
+    .ticker-text {
+        font-size: 0.8rem;
+    }
+}
+/* ------------------------------
+   Global Page Styling
+------------------------------ */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #e3f2fd, #f8bbd0);
+    margin: 0;
+    padding: 0;
+}
+
+/* ------------------------------
+   Voting Header
+------------------------------ */
+.voting-header {
+    background-color: #2e7d32;
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+    border-bottom: 5px solid #1b5e20;
+}
+
+    .voting-header h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        animation: fadeInDown 1s ease-in-out;
+    }
+
+/* ------------------------------
+   Flash News Bar
+------------------------------ */
+.flash-news {
+    background-color: #ff9800;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    padding: 8px;
+    overflow: hidden;
+    position: relative;
+}
+
+    .flash-news span {
+        display: inline-block;
+        white-space: nowrap;
+        animation: scrollText 15s linear infinite;
+    }
+
+@keyframes scrollText {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+/* ------------------------------
+   Candidate Cards
+------------------------------ */
+.candidate-card {
+    background-color: #fff;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 25px;
+}
+
+    .candidate-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .candidate-card img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+    }
+
+.candidate-details {
+    padding: 15px;
+    text-align: center;
+}
+
+    .candidate-details h4 {
+        font-size: 1.4rem;
+        margin: 10px 0;
+        color: #333;
+    }
+
+.vote-btn {
+    background-color: #43a047;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+    .vote-btn:hover {
+        background-color: #2e7d32;
+    }
+
+/* ------------------------------
+   Animations
+------------------------------ */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ------------------------------
+   Responsive Layout
+------------------------------ */
+@media (max-width: 768px) {
+    .voting-header h1 {
+        font-size: 2rem;
+    }
+
+    .candidate-card img {
+        height: 180px;
+    }
+
+    .candidate-details h4 {
+        font-size: 1.1rem;
+    }
+}
